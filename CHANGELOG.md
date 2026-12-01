@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- With desktops managed automatically (GNOME-style), the widget now tidies them as soon
+  as it has settled after login instead of waiting for the next desktop change, so empty
+  desktops left over from the last session are removed at startup. When no desktop has
+  windows, only the current one is kept.
+- Adding and removing managed desktops now renumbers the desktops named after the "New
+  desktop name" (or KWin's default "Desktop N"): a gap left by an empty desktop removed
+  from the middle closes up, and a new desktop no longer reuses an existing name.
+
 ## [1.4.2] - 2026-11-19
 
 ### Fixed

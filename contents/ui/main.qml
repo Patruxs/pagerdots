@@ -72,9 +72,10 @@ PlasmoidItem {
         }
         readonly property var titles: item?.titles ?? ({})
         readonly property var screenTitles: item?.screenTitles ?? ({})
+        readonly property bool settled: item?.settled ?? false
     }
 
-    readonly property var desktopState: [windows.titles, vdi.desktopIds, currentIndex, autoDesktops]
+    readonly property var desktopState: [windows.titles, windows.settled, vdi.desktopIds, currentIndex, autoDesktops]
     onDesktopStateChanged: if (autoDesktops) autoTidy.restart()
     Timer {
         id: autoTidy
@@ -96,6 +97,13 @@ PlasmoidItem {
         const todo = Desktops.plan(vdi.desktopIds, windows.titles, currentIndex);
         if (todo.create) createDesktop();
         todo.remove.forEach(removeDesktop);
+        renumberDesktops();
+    }
+
+    function renumberDesktops() {
+        const base = Plasmoid.configuration.newDesktopName.trim();
+        for (const rename of Desktops.renames(vdi.desktopIds, vdi.desktopNames, base))
+            setDesktopName(rename.id, rename.name);
     }
 
     function windowsOn(id) {
@@ -130,9 +138,9 @@ PlasmoidItem {
         });
     }
     function createDesktop() {
-        const n = vdi.numberOfDesktops;
         const base = Plasmoid.configuration.newDesktopName.trim();
-        desktopCall("createDesktop", [new DBus.uint32(n), base === "" ? "" : base + " " + (n + 1)]);
+        desktopCall("createDesktop", [new DBus.uint32(vdi.numberOfDesktops),
+                                      Desktops.nextName(vdi.desktopNames, base)]);
     }
     function removeDesktop(id) {
         desktopCall("removeDesktop", [id]);
