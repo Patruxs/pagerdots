@@ -26,16 +26,14 @@ function nextName(names, base) {
 }
 
 function renames(ids, names, base) {
+    if (!base) return [];
     const result = [];
-    const counters = new Map();
+    let number = 0;
     for (let i = 0; i < ids.length; i++) {
         const name = names[i] ?? "";
-        const match = NUMBERED.exec(name);
-        if (!match || (base && match[1] !== base)) continue;
-        const prefix = base || match[1];
-        const number = (counters.get(prefix) ?? 0) + 1;
-        counters.set(prefix, number);
-        const wanted = prefix + " " + number;
+        if (NUMBERED.exec(name)?.[1] !== base) continue;
+        number++;
+        const wanted = base + " " + number;
         if (wanted !== name) result.push({ id: ids[i], name: wanted });
     }
     return result;

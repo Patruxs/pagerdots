@@ -35,8 +35,8 @@ Window {
         check(Desktops.renames(["a", "b", "c"], ["Desktop 1", "Desktop 3", "Desktop 4"], "Desktop").map(r => r.name),
               ["Desktop 2", "Desktop 3"], "gaps are closed");
         check(Desktops.renames(["a", "b"], ["Desktop 1", "Desktop 2"], "Desktop"), [], "sequential names are left alone");
-        check(Desktops.renames(["a", "b", "c"], ["Desktop 1", "Work 7", "Desktop 3"], "").map(r => r.name),
-              ["Work 1", "Desktop 2"], "each prefix is numbered on its own");
+        check(Desktops.renames(["a", "b", "c"], ["Desktop 1", "Windows 11", "Desktop 3"], ""), [],
+              "nothing is renamed without a configured base");
         check(Desktops.renames(["a", "b", "c"], ["Desktop 1", "Work 7", "Desktop 3"], "Desktop").map(r => r.id),
               ["c"], "a configured base leaves other prefixes alone");
         check(Desktops.renames(["a"], ["Games"], "Desktop"), [], "custom names are left alone");

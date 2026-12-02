@@ -12,9 +12,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   as it has settled after login instead of waiting for the next desktop change, so empty
   desktops left over from the last session are removed at startup. When no desktop has
   windows, only the current one is kept.
-- Adding and removing managed desktops now renumbers the desktops named after the "New
-  desktop name" (or KWin's default "Desktop N"): a gap left by an empty desktop removed
-  from the middle closes up, and a new desktop no longer reuses an existing name.
+- With a "New desktop name" set, adding and removing managed desktops now renumbers the
+  desktops named after it: a gap left by an empty desktop removed from the middle closes
+  up, and a new desktop no longer reuses an existing name. Desktops with any other name
+  are left alone, and nothing is renamed while "New desktop name" is empty.
 
 ## [1.4.2] - 2026-11-19
 
