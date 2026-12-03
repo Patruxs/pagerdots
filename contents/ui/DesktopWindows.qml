@@ -11,6 +11,7 @@ Item {
     property var titles: ({})
     property var screenTitles: ({})
     property rect screenGeometry
+    property bool perScreen: false
     property bool settled: false
     readonly property bool populated: settled || Object.keys(titles).length > 0
 
@@ -33,7 +34,7 @@ Item {
         id: screenTasks
         screenGeometry: windows.screenGeometry
         filterByVirtualDesktop: false
-        filterByScreen: true
+        filterByScreen: windows.perScreen
         filterByActivity: false
         filterMinimized: false
         groupMode: TaskManager.TasksModel.GroupDisabled
@@ -43,6 +44,7 @@ Item {
         onModelReset: refresh.restart()
         onDataChanged: refresh.restart()
     }
+    onPerScreenChanged: refresh.restart()
     Timer {
         id: refresh
         interval: 150

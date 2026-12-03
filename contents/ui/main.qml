@@ -69,13 +69,22 @@ PlasmoidItem {
 
     function refreshCurrentDesktop() {
         currentDesktop = screenAware ? vdi.currentDesktopByScreenGeometry(screenGeometry) : vdi.currentDesktop;
+        perScreen.item?.refresh();
     }
+
+    Loader {
+        id: perScreen
+        active: windows.active && root.screenAware && Qt.platform.pluginName.startsWith("wayland")
+        source: "PerScreenDesktops.qml"
+    }
+    readonly property bool perScreenDesktops: perScreen.item?.active ?? false
 
     Loader {
         id: windows
         active: root.tooltipWindows || root.autoDesktops || root.markOccupied
         sourceComponent: DesktopWindows {
             screenGeometry: Plasmoid.containment.screenGeometry
+            perScreen: root.perScreenDesktops
         }
         readonly property var titles: item?.titles ?? ({})
         readonly property var screenTitles: item?.screenTitles ?? ({})

@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- With several screens that share their virtual desktops ("Switch desktops independently
+  for each screen" turned off, or Plasma older than 6.7), the faint "empty desktop" look
+  and the list of windows in the tooltip count the windows on every screen again, so a
+  desktop in use on another screen no longer looks empty. Only the widget's own screen is
+  counted when the screens switch desktops independently (#9).
+
 ## [1.4.4] - 2026-12-03
 
 ### Fixed
