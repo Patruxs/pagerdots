@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.4.5] - 2026-12-03
+
 ### Fixed
 - With several screens that share their virtual desktops ("Switch desktops independently
   for each screen" turned off, or Plasma older than 6.7), the faint "empty desktop" look
@@ -220,7 +222,8 @@ Initial release.
 - Tooltip showing the desktop name
 - Horizontal and vertical panel layouts
 
-[Unreleased]: https://github.com/Patruxs/pagerdots/compare/v1.4.4...HEAD
+[Unreleased]: https://github.com/Patruxs/pagerdots/compare/v1.4.5...HEAD
+[1.4.5]: https://github.com/Patruxs/pagerdots/compare/v1.4.4...v1.4.5
 [1.4.4]: https://github.com/Patruxs/pagerdots/compare/v1.4.3...v1.4.4
 [1.4.3]: https://github.com/Patruxs/pagerdots/compare/v1.4.2...v1.4.3
 [1.4.2]: https://github.com/Patruxs/pagerdots/compare/v1.4.1...v1.4.2
