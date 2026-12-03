@@ -25,7 +25,7 @@ Item {
     property real hopSign: -1
 
    
-    readonly property Animations.DotAnimation anim: loader.item as Animations.DotAnimation
+    readonly property Animations.Motion anim: loader.item as Animations.Motion
     readonly property bool slides: anim?.kind === "slide"
     
     readonly property int travel: anim?.travel ?? 0

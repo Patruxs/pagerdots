@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- The widget loads again on Plasma 6.6 and Qt 6.10, where it left a blank space in the
+  panel: the dot and its animations no longer depend on each other in a cycle, and the
+  per-screen desktop signal that only exists from Plasma 6.7 is connected only when it
+  is there (#8).
+
 ## [1.4.3] - 2026-12-02
 
 ### Fixed

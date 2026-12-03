@@ -53,8 +53,15 @@ PlasmoidItem {
     TaskManager.VirtualDesktopInfo {
         id: vdi
         onCurrentDesktopChanged: root.refreshCurrentDesktop()
-        onCurrentDesktopForScreenChanged: root.refreshCurrentDesktop()
         onDesktopIdsChanged: root.refreshCurrentDesktop()
+    }
+
+    Connections {
+        target: vdi
+        ignoreUnknownSignals: true
+        function onCurrentDesktopForScreenChanged() {
+            root.refreshCurrentDesktop();
+        }
     }
 
     onScreenGeometryChanged: refreshCurrentDesktop()
