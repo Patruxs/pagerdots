@@ -10,6 +10,11 @@
 </p>
 
 <p align="center">
+  <img src="assets/oss-club-light.svg" alt="OSS Club · Winter ’27">
+  <a href="https://instabox.sh"><img src="assets/sponsored-light.svg" alt="Sponsored by InstaBox"></a>
+</p>
+
+<p align="center">
   <img width="256" height="32" alt="pagerdot-1" src="https://github.com/user-attachments/assets/aafb9201-fc67-492a-a425-84a74ab1ef5b" />
 </p>
 &nbsp;
